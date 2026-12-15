@@ -58,6 +58,44 @@
     }
   </style>
 </head>
+<style>
+  #glassShatterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+  }
+  #glassShatterOverlay.active {
+    display: block;
+    pointer-events: auto;
+  }
+  .glass-shard {
+    position: absolute;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(203, 213, 225, 0.18));
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    animation: shardBreakFall 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes shardBreakFall {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+      opacity: 1;
+      transform: translate3d(var(--jx, 0px), var(--jy, -8px), 0) rotate(var(--r1, 4deg)) scale(1.03);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--fx, 0px), 115vh, 0) rotate(var(--r2, 28deg)) scale(0.92);
+    }
+  }
+</style>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-red selection:text-white pb-20 md:pb-0">
 
   <!-- Toast Notification Box (Replaces alert) -->
@@ -866,5 +904,119 @@
       document.body.removeChild(tempInput);
     }
   </script>
+  <div id="glassShatterOverlay" aria-hidden="true"></div>
+  <script>
+  (function () {
+    const overlay = document.getElementById('glassShatterOverlay');
+    if (!overlay) return;
+
+    let isTransitioning = false;
+
+    function buildGlassShards(cols = 6, rows = 4) {
+      overlay.innerHTML = '';
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cellW = w / cols;
+      const cellH = h / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const shard = document.createElement('div');
+          shard.className = 'glass-shard';
+
+          const left = c * cellW;
+          const top = r * cellH;
+          shard.style.left = `${left}px`;
+          shard.style.top = `${top}px`;
+          shard.style.width = `${Math.ceil(cellW + 1)}px`;
+          shard.style.height = `${Math.ceil(cellH + 1)}px`;
+
+          // Jagged polygonal glass cut
+          const p1x = (12 + Math.random() * 22).toFixed(1);
+          const p2x = (68 + Math.random() * 24).toFixed(1);
+          const p3x = (75 + Math.random() * 20).toFixed(1);
+          const p3y = (72 + Math.random() * 22).toFixed(1);
+          const p4x = (8 + Math.random() * 22).toFixed(1);
+          const p4y = (68 + Math.random() * 24).toFixed(1);
+
+          shard.style.clipPath = `polygon(${p1x}% 0%, ${p2x}% 2%, 100% ${(15 + Math.random() * 35).toFixed(1)}%, ${p3x}% ${p3y}%, ${(20 + Math.random() * 35).toFixed(1)}% 100%, ${p4x}% ${p4y}%, 0% ${(20 + Math.random() * 30).toFixed(1)}%)`;
+
+          const centerX = left + cellW / 2 - w / 2;
+          const fx = centerX * 0.65 + (Math.random() * 140 - 70);
+          const jx = (Math.random() * 16 - 8).toFixed(1) + 'px';
+          const jy = (Math.random() * 12 - 6).toFixed(1) + 'px';
+          const r1 = (Math.random() * 8 - 4).toFixed(1) + 'deg';
+          const r2 = (Math.random() * 50 - 25).toFixed(1) + 'deg';
+          const delay = ((r + c) * 0.025 + Math.random() * 0.04).toFixed(3);
+
+          shard.style.setProperty('--fx', `${fx.toFixed(1)}px`);
+          shard.style.setProperty('--jx', jx);
+          shard.style.setProperty('--jy', jy);
+          shard.style.setProperty('--r1', r1);
+          shard.style.setProperty('--r2', r2);
+          shard.style.animationDelay = `${delay}s`;
+
+          overlay.appendChild(shard);
+        }
+      }
+    }
+
+    function isPageNavigationLink(anchor) {
+      if (!anchor || !anchor.href) return false;
+      if (anchor.target === '_blank' || anchor.hasAttribute('download')) return false;
+
+      const rawHref = anchor.getAttribute('href') || '';
+      if (
+        rawHref.startsWith('#') ||
+        rawHref.startsWith('tel:') ||
+        rawHref.startsWith('mailto:') ||
+        rawHref.startsWith('javascript:')
+      ) {
+        return false;
+      }
+
+      try {
+        const url = new URL(anchor.href, window.location.href);
+        if (url.origin !== window.location.origin && window.location.protocol !== 'file:') {
+          return false;
+        }
+        // Only trigger when navigating to a different page path
+        const samePage =
+          url.pathname === window.location.pathname &&
+          url.search === window.location.search;
+        return !samePage;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      if (isTransitioning || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const anchor = e.target.closest('a');
+      if (!isPageNavigationLink(anchor)) return;
+
+      e.preventDefault();
+      isTransitioning = true;
+
+      const isMobile = window.innerWidth < 640;
+      buildGlassShards(isMobile ? 4 : 6, isMobile ? 4 : 4);
+      overlay.classList.add('active');
+
+      const targetUrl = anchor.href;
+      setTimeout(function () {
+        window.location.href = targetUrl;
+      }, 640);
+    });
+
+    window.addEventListener('pageshow', function () {
+      isTransitioning = false;
+      overlay.classList.remove('active');
+      overlay.innerHTML = '';
+    });
+  })();
+</script>
 </body>
 </html>
