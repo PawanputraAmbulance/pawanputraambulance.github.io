@@ -3,1020 +3,557 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pawanputra Health Hub | 24x7 Emergency Healthcare & Funeral Services</title>
-  <meta name="description" content="24x7 Emergency Healthcare & Funeral Services across Indore, Bhopal, Jabalpur, Gwalior, Raipur & Bilaspur. Rapid 15-30 Min Response." />
-  
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS -->
+  <title>Pawanputra Health Hub | 24x7 Ambulance, Home Healthcare &amp; Medical Support</title>
+  <meta name="description" content="Pawanputra Health Hub offers 24x7 Ambulance Service, Home Healthcare, Medical Equipment, Dead Body Freezer Box &amp; Antim Sanskar Services. Founded by Pradumbh Kourav." />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             brand: {
               red: '#E1251B',
-              redDark: '#B91C1C',
-              redLight: '#FEF2F2',
-              slate: '#111827',
+              redDark: '#B91C14',
+              navy: '#0F172A',
+              slate: '#334155',
             },
             whatsapp: {
               600: '#25A75A',
               700: '#1D8A49',
-              50: '#F0FDF4',
             }
           }
         }
       }
-    }
+    };
   </script>
-
   <style>
-    @keyframes pulse-ring {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
+    .hero-bg {
+      background-image: linear-gradient(105deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(15, 23, 42, 0.55) 100%), url('indore-ambulance-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
-    .animate-pulse-ring::before {
-      content: '';
+
+    /* Glass Shatter Page Transition */
+    #glassShatterOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+    #glassShatterOverlay.active {
+      display: block;
+      pointer-events: auto;
+    }
+    .glass-shard {
       position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      border: 2px solid currentColor;
-      animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(186, 230, 253, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation: shardBreakFall 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .hero-soft-bg {
-      background: linear-gradient(105deg, #F8FAFC 0%, #F1F5F9 48%, #E2E8F0 100%);
+    @media (min-width: 641px) {
+      .glass-shard {
+        backdrop-filter: blur(4px);
+      }
+    }
+    @keyframes shardBreakFall {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      25% {
+        opacity: 1;
+        transform: translate3d(var(--jx, 0px), var(--jy, -10px), 0) rotate(var(--r1, 5deg)) scale(1.03);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--fx, 0px), 115vh, 0) rotate(var(--r2, 32deg)) scale(0.92);
+      }
     }
   </style>
 </head>
-<style>
-  #glassShatterOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    pointer-events: none;
-    overflow: hidden;
-    display: none;
-  }
-  #glassShatterOverlay.active {
-    display: block;
-    pointer-events: auto;
-  }
-  .glass-shard {
-    position: absolute;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(203, 213, 225, 0.18));
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-    transform-origin: center center;
-    will-change: transform, opacity;
-    animation: shardBreakFall 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-  @keyframes shardBreakFall {
-    0% {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    }
-    25% {
-      opacity: 1;
-      transform: translate3d(var(--jx, 0px), var(--jy, -8px), 0) rotate(var(--r1, 4deg)) scale(1.03);
-    }
-    100% {
-      opacity: 0;
-      transform: translate3d(var(--fx, 0px), 115vh, 0) rotate(var(--r2, 28deg)) scale(0.92);
-    }
-  }
-</style>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-red selection:text-white pb-20 md:pb-0">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden pb-20 lg:pb-0">
 
-  <!-- Toast Notification Box (Replaces alert) -->
-  <div id="toastBox" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300">
-    <span class="w-2.5 h-2.5 rounded-full bg-whatsapp-600 shrink-0"></span>
-    <p id="toastMessage" class="text-sm font-medium"></p>
-  </div>
-
-  <!-- 1. Top Sleek Emergency Bar -->
-  <div class="bg-slate-100 border-b border-slate-200 text-slate-800 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center text-center text-[11px] sm:text-xs font-medium tracking-tight">
-      <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-        <span class="inline-flex items-center gap-1.5 font-bold text-brand-red">
-          <svg class="w-4 h-4 text-brand-red shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2a7 7 0 00-7 7v5H4a1 1 0 00-1 1v2a1 1 0 001 1h16a1 1 0 001-1v-2a1 1 0 00-1-1h-1V9a7 7 0 00-7-7zm-1 3h2v6h-2V5zm0 8h2v2h-2v-2z"/>
-          </svg>
-          <span>24x7 EMERGENCY MEDICAL &amp; HEALTHCARE SERVICES</span>
-        </span>
+  <!-- Top Bar (Non-sticky so mobile logo stays clear) -->
+  <div class="bg-slate-100 border-b border-slate-200 text-slate-800 relative z-50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 sm:py-2 flex items-center justify-center text-center text-[10px] sm:text-xs font-medium">
+      <div class="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 leading-tight">
+        <span class="font-bold text-brand-red">24x7 EMERGENCY MEDICAL &amp; AMBULANCE SUPPORT</span>
         <span class="text-slate-400">|</span>
-        <a href="tel:+917898585434" class="font-bold text-slate-900 hover:text-brand-red transition">
+        <a href="tel:+917898585434" class="font-bold text-slate-900 hover:text-brand-red transition whitespace-nowrap">
+          Call: +91 7898585434
         </a>
-        <span class="hidden md:inline text-slate-400">|</span>
-        <span class="hidden md:inline text-slate-600">
-          <a href="indore.html" class="font-bold text-brand-red underline hover:text-brand-redDark transition">Indore</a> &bull; Bhopal &bull; Jabalpur &bull; Gwalior &bull; Raipur &bull; Bilaspur
-        </span>
       </div>
     </div>
   </div>
 
-  <!-- 2. Sticky Navigation Header -->
-  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-[33px] sm:top-[35px] z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      
-      <!-- Left: Red 'पवन पुत्र' + Mace Logo & 'PAWANPUTRA HEALTH HUB' -->
-      <!-- Note: Save your uploaded logo image as 'pawan putra.png' in the same folder; automatic SVG fallback included -->
-      <a href="#home" class="flex items-center gap-3 group shrink-0">
-        <div class="flex items-center">
-          <img 
-            src="pawan putra.png.png" 
-            alt="पवन पुत्र Logo" 
-            class="h-10 sm:h-12 w-auto object-contain"
-            onerror="this.style.display='none'; document.getElementById('svgLogoFallback').classList.remove('hidden');"
+  <!-- Sticky Header -->
+  <header id="mainHeader" class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50 shadow-sm overflow-visible">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 overflow-visible">
+          <img
+            src="pawan putra.png.png"
+            alt="Pawanputra Health Hub Logo"
+            class="h-10 sm:h-12 w-auto max-w-[140px] sm:max-w-[170px] object-contain block shrink-0"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').classList.remove('hidden');"
           />
-          <!-- Fallback Custom SVG Emblem matching 'पवन पुत्र' with Gada/Mace -->
-          <div id="svgLogoFallback" class="hidden flex items-center">
-            <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Gada / Mace Icon -->
-              <g transform="translate(88, 2) rotate(-35)">
-                <ellipse cx="10" cy="10" rx="8" ry="9" fill="#E1251B"/>
-                <path d="M5 4C8 7 8 13 5 16M15 4C12 7 12 13 15 16M10 1V19" stroke="#FFFFFF" stroke-width="1.3"/>
-                <rect x="8.5" y="18" width="3" height="16" rx="1.5" fill="#E1251B"/>
-                <circle cx="10" cy="35" r="2.2" fill="#E1251B"/>
-              </g>
-              <!-- Hindi Stylized Text 'पवन पुत्र' -->
-              <text x="2" y="48" fill="#E1251B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" letter-spacing="-1">पवन</text>
-              <text x="112" y="48" fill="#E1251B" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="34" letter-spacing="-1">पुत्र</text>
-              <!-- Decorative Tail Swirl -->
-              <path d="M148 50C165 55 172 67 152 69C132 71 102 58 84 65C74 68 68 62 76 56" stroke="#E1251B" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-        <div class="h-8 sm:h-10 w-[1.5px] bg-slate-200"></div>
-        <div class="leading-tight">
-          <span class="font-display font-extrabold text-sm sm:text-base text-brand-red tracking-tight block uppercase">
-            PAWANPUTRA
-          </span>
-          <span class="font-display font-extrabold text-sm sm:text-base text-brand-red tracking-tight block uppercase">
-            HEALTH HUB
-          </span>
-        </div>
-      </a>
-
-      <!-- Center Navigation Links -->
-      <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="#home" class="text-brand-red font-bold transition">Home</a>
-        <a href="#services" class="hover:text-brand-red transition">Services</a>
-        <a href="#cities" class="hover:text-brand-red transition">Cities</a>
-        <a href="#about-us" class="hover:text-brand-red transition">About Us</a>
-      </nav>
-
-      <!-- Right CTA Pill Button & Mobile Menu Button -->
-      <div class="flex items-center gap-3">
-        <a href="tel:+917898585434" class="hidden sm:inline-flex items-center gap-2.5 bg-brand-red hover:bg-brand-redDark text-white px-5 py-2 rounded-full shadow-md shadow-red-600/25 border-2 border-amber-300/70 transition transform hover:scale-[1.02]">
-          <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-          </svg>
-          <div class="text-left leading-none">
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-amber-200">24x7 HELPLINE:</span>
-            <span class="block text-sm font-extrabold tracking-tight mt-0.5">+91 7898585434</span>
+          <div id="logoFallback" class="hidden flex items-center gap-2 shrink-0">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-red text-white font-display font-extrabold text-sm">P</span>
+            <span class="font-display font-bold text-slate-900 text-sm sm:text-base">Pawanputra Health Hub</span>
           </div>
         </a>
 
-        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+          <a href="#home" class="hover:text-brand-red transition whitespace-nowrap">Home</a>
+          <a href="#services" class="hover:text-brand-red transition whitespace-nowrap">Services</a>
+          <a href="#covered-city" class="hover:text-brand-red transition whitespace-nowrap">Covered City</a>
+          <a href="#about-us" class="hover:text-brand-red transition whitespace-nowrap">About Us</a>
+          <a href="#leadership-aim" class="hover:text-brand-red transition whitespace-nowrap">Leadership Aim</a>
+        </nav>
 
-    <!-- Mobile Dropdown Nav -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" class="block py-2 px-3 rounded-lg font-semibold text-brand-red bg-red-50 mobile-link">Home</a>
-      <a href="#services" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-slate-100 mobile-link">Services</a>
-      <a href="#cities" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-slate-100 mobile-link">Cities</a>
-      <a href="#about-us" class="block py-2 px-3 rounded-lg font-semibold text-slate-700 hover:bg-slate-100 mobile-link">About Us</a>
-      <div class="pt-2 border-t border-slate-100 flex gap-2">
-        <a href="tel:+917898585434" class="flex-1 text-center bg-brand-red text-white font-bold py-2.5 rounded-xl text-sm">Call 7898585434</a>
-        <a href="#booking-form" class="flex-1 text-center bg-whatsapp-600 text-white font-bold py-2.5 rounded-xl text-sm mobile-link">Book WhatsApp</a>
+        <!-- Call CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="tel:+917898585434" class="inline-flex items-center justify-center rounded-lg bg-brand-red hover:bg-brand-redDark text-white font-semibold text-xs sm:text-sm px-3 py-2.5 shadow-sm transition whitespace-nowrap">
+            Call Now
+          </a>
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle Navigation Menu"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 hover:bg-slate-100"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 py-3 space-y-1 bg-white">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-100">Home</a>
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-100">Services</a>
+        <a href="#covered-city" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-100">Covered City</a>
+        <a href="#about-us" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-100">About Us</a>
+        <a href="#leadership-aim" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-slate-100">Leadership Aim</a>
       </div>
     </div>
   </header>
 
-  <!-- 3. Hero Section (Split / Collage Layout on Soft Light Background) -->
-  <section id="home" class="hero-soft-bg relative overflow-hidden border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        
-        <!-- Left Hero Copy -->
-        <div class="lg:col-span-6 space-y-5 z-10">
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] leading-[1.15] tracking-tight text-slate-900 uppercase">
-            <span class="text-brand-red">24x7</span> EMERGENCY HEALTHCARE &amp; FUNERAL SERVICES
-          </h1>
-
-          <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium max-w-xl">
-            <strong class="text-slate-900 font-bold">PAWANPUTRA HEALTH HUB</strong> &mdash; Rapid 15-30 Min Emergency Response Across MP &amp; Chhattisgarh
-          </p>
-
-          <p class="text-sm sm:text-base text-slate-800">
-            <strong class="font-bold text-slate-900">Founder: Pradumbh Kourav</strong>
-          </p>
-
-          <!-- Two Prominent CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <a href="tel:+917898585434" class="inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg shadow-red-600/25 transition transform hover:-translate-y-0.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-              </svg>
-              <span>CALL 7898585434</span>
-            </a>
-
-            <a href="https://wa.me/917898585434?text=Hello%20Pawanputra%20Health%20Hub%2C%20I%20need%20urgent%20healthcare%20%2F%20ambulance%20assistance." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-              </svg>
-              <span>BOOK ON WHATSAPP</span>
-            </a>
-          </div>
+  <!-- 1. HOME / HERO SECTION -->
+  <section id="home" class="hero-bg text-white py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-5">
+        <span class="inline-block rounded-full bg-red-600/25 border border-red-400/40 px-3.5 py-1 text-xs font-semibold tracking-wide text-red-200">
+          Pawanputra Health Hub • 24x7 Care Network
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+          Rapid 24x7 Ambulance, Home Healthcare &amp; Dignified Family Support
+        </h1>
+        <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed">
+          Dependable emergency response, critical care transport, medical equipment, freezer box, and antim sanskar assistance when every minute matters.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <a href="tel:+917898585434" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm sm:text-base px-6 py-3.5 shadow-lg transition">
+            Emergency Call: +91 7898585434
+          </a>
+          <a href="https://wa.me/917898585434?text=Hello%20Pawanputra%20Health%20Hub%2C%20I%20need%20urgent%20assistance." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm sm:text-base px-6 py-3.5 shadow-lg transition">
+            WhatsApp Support
+          </a>
         </div>
-
-        <!-- Right Side: Photo Collage + Floating White Quick 24x7 Booking Form -->
-        <div class="lg:col-span-6 relative">
-          <!-- Background 4-Panel Photo Collage -->
-          <div class="grid grid-cols-12 gap-2.5 rounded-2xl overflow-hidden shadow-inner opacity-95">
-            <!-- Top Left: Emergency Ambulance -->
-            <div class="col-span-7 h-44 sm:h-52 relative overflow-hidden rounded-tl-2xl bg-slate-200">
-              <img 
-                src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?auto=format&fit=crop&w=800&q=80" 
-                onerror="this.src='https://placehold.co/600x400/E2E8F0/0F172A?text=24x7+ICU+Ambulance'"
-                alt="24x7 Emergency Ambulance Service" 
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <!-- Top Right: Smiling Female Doctor -->
-            <div class="col-span-5 h-44 sm:h-52 relative overflow-hidden rounded-tr-2xl bg-slate-200">
-              <img 
-                src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" 
-                onerror="this.src='https://placehold.co/500x400/E2E8F0/0F172A?text=Home+Healthcare+Doctor'"
-                alt="Doctor on Call Home Healthcare" 
-                class="w-full h-full object-cover object-top"
-              />
-            </div>
-            <!-- Bottom Left: Hospital ICU Bed & Medical Equipment -->
-            <div class="col-span-6 h-44 sm:h-52 relative overflow-hidden rounded-bl-2xl bg-slate-200">
-              <img 
-                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" 
-                onerror="this.src='https://placehold.co/600x400/E2E8F0/0F172A?text=ICU+Bed+%26+Equipment'"
-                alt="Hospital ICU Bed & Medical Equipment Rental" 
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <!-- Bottom Right: Wheelchair & Ambulance Support -->
-            <div class="col-span-6 h-44 sm:h-52 relative overflow-hidden rounded-br-2xl bg-slate-200">
-              <img 
-                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" 
-                onerror="this.src='https://placehold.co/600x400/E2E8F0/0F172A?text=Patient+Care+%26+Mobility'"
-                alt="Patient Care & Mobility Equipment" 
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-
-          <!-- Floating White Card: Quick 24x7 Booking Form -->
-          <div id="booking-form" class="mt-4 sm:mt-0 sm:absolute sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 w-full sm:w-[340px] bg-white rounded-2xl shadow-2xl border border-slate-100 p-5 sm:p-6 z-20">
-            <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 text-center mb-4">
-              Quick 24x7 Booking Form
-            </h2>
-
-            <form id="whatsappBookingForm" class="space-y-3">
-              <div>
-                <input 
-                  type="text" 
-                  id="callerName" 
-                  required 
-                  placeholder="Name" 
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent" 
-                />
-              </div>
-
-              <div>
-                <input 
-                  type="tel" 
-                  id="callerPhone" 
-                  required 
-                  placeholder="Phone" 
-                  pattern="[0-9+\s-]{10,15}" 
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent" 
-                />
-              </div>
-
-              <div>
-                <select 
-                  id="serviceType" 
-                  required 
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent"
-                >
-                  <option value="" disabled selected>Select Service</option>
-                  <option value="Ambulance Services (All Types)">Ambulance Services (All Types)</option>
-                  <option value="Home Healthcare Services">Home Healthcare Services</option>
-                  <option value="Medical Equipment on Rent">Medical Equipment on Rent</option>
-                  <option value="Dead Body Freezer Box">Dead Body Freezer Box</option>
-                  <option value="Antim Sanskar & Funeral Services">Antim Sanskar &amp; Funeral Services</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="serviceCity" class="block text-xs font-bold text-slate-800 mb-1">City</label>
-                <select 
-                  id="serviceCity" 
-                  required 
-                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent"
-                >
-                  <option value="Indore">Indore</option>
-                  <option value="Bhopal">Bhopal</option>
-                  <option value="Jabalpur">Jabalpur</option>
-                  <option value="Gwalior">Gwalior</option>
-                  <option value="Raipur">Raipur</option>
-                  <option value="Bilaspur">Bilaspur</option>
-                </select>
-              </div>
-
-              <button 
-                type="submit" 
-                class="w-full bg-whatsapp-600 hover:bg-whatsapp-700 text-white font-bold text-sm py-3 px-4 rounded-lg shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition transform active:scale-[0.99] mt-1"
-              >
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                </svg>
-                <span>Book Now via WhatsApp</span>
-              </button>
-            </form>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- 4. 'OUR 5 CORE EMERGENCY SERVICES' Section -->
-  <section id="services" class="py-12 sm:py-16 bg-white">
+  <!-- 2. OUR SERVICE CITIES ("Covered City" - Direct City Page Entry) -->
+  <section id="covered-city" class="py-12 sm:py-16 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Top Header Row: Left Title + Right Corporate HQ Badge -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 sm:mb-10">
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 uppercase tracking-tight">
-          OUR 5 CORE EMERGENCY SERVICES
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Covered City</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Our Service Cities
         </h2>
-
-        <!-- Corporate HQ Badge -->
-        <div class="inline-flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm self-start lg:self-auto">
-          <div class="w-8 h-8 rounded-full bg-red-50 text-brand-red flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
-            </svg>
-          </div>
-          <div class="text-xs leading-snug">
-            <p class="font-bold text-slate-900">Corporate HQ: Vijay Nagar</p>
-            <p class="text-slate-600">Near Sayaji Hotel, Indore - 452011 (M.P.)</p>
-          </div>
-        </div>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">
+          Tap on your city to open that city's dedicated service page directly.
+        </p>
       </div>
 
-      <!-- 5-Column Responsive Card Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-
-        <!-- Card 1: Ambulance Services (All Types) -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-red-50 text-brand-red flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
-                </svg>
-              </div>
-              <h3 class="font-display font-bold text-[15px] leading-snug text-slate-900">
-                Ambulance Services (All Types)
-              </h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 mb-5">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>ALS, BLS</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>ICU &amp; Ventilator</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Dead Body Van</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Air Ambulance</span>
-              </li>
-            </ul>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="indore.html" class="group block rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-red hover:shadow-md p-5 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">Indore</h3>
+            <span class="text-xs font-bold text-brand-red">Open City →</span>
           </div>
-          <button onclick="bookSpecificService('Ambulance Services (All Types)')" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-whatsapp-600 text-slate-800 hover:text-white font-bold text-xs transition">
-            Book on WhatsApp
-          </button>
-        </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">
+            Vijay Nagar, Palasia, AB Road, Bhawarkua, Rau &amp; major Indore hospitals.
+          </p>
+        </a>
 
-        <!-- Card 2: Home Healthcare Services -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                </svg>
-              </div>
-              <h3 class="font-display font-bold text-[15px] leading-snug text-slate-900">
-                Home Healthcare Services
-              </h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 mb-5">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Doctor on Call</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>ICU Nurses</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Patient Caretaker (Male/Female)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Physiotherapy</span>
-              </li>
-            </ul>
+        <a href="bhopal.html" class="group block rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-red hover:shadow-md p-5 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">Bhopal</h3>
+            <span class="text-xs font-bold text-brand-red">Open City →</span>
           </div>
-          <button onclick="bookSpecificService('Home Healthcare Services')" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-whatsapp-600 text-slate-800 hover:text-white font-bold text-xs transition">
-            Book on WhatsApp
-          </button>
-        </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">
+            24x7 ambulance, patient transfer &amp; medical support across Bhopal.
+          </p>
+        </a>
 
-        <!-- Card 3: Medical Equipment on Rent -->
-        <div id="equipment-rental" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-700 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-                </svg>
-              </div>
-              <h3 class="font-display font-bold text-[15px] leading-snug text-slate-900">
-                Medical Equipment on Rent
-              </h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 mb-5">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Oxygen Concentrator</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Hospital Beds</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>BiPAP / CPAP</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Wheelchair &amp; Monitors</span>
-              </li>
-            </ul>
+        <a href="ujjain.html" class="group block rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-red hover:shadow-md p-5 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">Ujjain</h3>
+            <span class="text-xs font-bold text-brand-red">Open City →</span>
           </div>
-          <button onclick="bookSpecificService('Medical Equipment on Rent')" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-whatsapp-600 text-slate-800 hover:text-white font-bold text-xs transition">
-            Book on WhatsApp
-          </button>
-        </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">
+            Local emergency response &amp; Indore–Ujjain highway medical transfers.
+          </p>
+        </a>
 
-        <!-- Card 4: Dead Body Freezer Box -->
-        <div id="freezer-box" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-                </svg>
-              </div>
-              <h3 class="font-display font-bold text-[15px] leading-snug text-slate-900">
-                Dead Body Freezer Box
-              </h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 mb-5">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>24x7 Doorstep Delivery</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>High Cooling (0&deg;C to -5&deg;C)</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Hygienic &amp; Sanitized</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Transparent Glass Top</span>
-              </li>
-            </ul>
+        <a href="jabalpur.html" class="group block rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-brand-red hover:shadow-md p-5 transition">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">Jabalpur</h3>
+            <span class="text-xs font-bold text-brand-red">Open City →</span>
           </div>
-          <button onclick="bookSpecificService('Dead Body Freezer Box')" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-whatsapp-600 text-slate-800 hover:text-white font-bold text-xs transition">
-            Book on WhatsApp
-          </button>
-        </div>
-
-        <!-- Card 5: Antim Sanskar & Funeral Services -->
-        <div id="funeral-services" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start gap-3 mb-4">
-              <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
-                </svg>
-              </div>
-              <h3 class="font-display font-bold text-[15px] leading-snug text-slate-900">
-                Antim Sanskar &amp; Funeral Services
-              </h3>
-            </div>
-            <ul class="space-y-2 text-xs sm:text-[13px] text-slate-700 mb-5">
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Complete Cremation</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Pandit Ji</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Shav Vahan</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <svg class="w-4 h-4 text-brand-red shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                <span>Samagri &amp; Documentation</span>
-              </li>
-            </ul>
-          </div>
-          <button onclick="bookSpecificService('Antim Sanskar & Funeral Services')" class="w-full py-2 px-3 rounded-lg bg-slate-100 hover:bg-whatsapp-600 text-slate-800 hover:text-white font-bold text-xs transition">
-            Book on WhatsApp
-          </button>
-        </div>
-
+          <p class="text-xs sm:text-sm text-slate-600 mt-2">
+            Responsive ambulance &amp; care coordination across Jabalpur routes.
+          </p>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. Service Areas & Why Choose Us Section -->
-  <section id="cities" class="py-14 sm:py-16 bg-slate-50 border-t border-slate-200">
+  <!-- 3. 4 CLICKABLE SERVICE PHOTOS -->
+  <section class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Quick Visual Access</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        Tap Any Photo to Open Service Page
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Photo 1: Ambulance -->
+      <a href="ambulance-service-indore.html" class="group block rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-lg transition">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+          <img src="indore-ambulance-bg.jpg" alt="Pawanputra Ambulance Service" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold text-slate-900 group-hover:text-brand-red transition">Pawanputra Ambulance</h3>
+          <p class="text-xs text-slate-600 mt-1">ICU, Ventilator, Oxygen &amp; 24x7 Dispatch</p>
+        </div>
+      </a>
+
+      <!-- Photo 2: Home Healthcare -->
+      <a href="home-healthcare-indore.html" class="group block rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-lg transition">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+          <img src="indore-ambulance-bg.jpg" alt="Pawanputra Home Healthcare" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold text-slate-900 group-hover:text-brand-red transition">Pawanputra Home Care</h3>
+          <p class="text-xs text-slate-600 mt-1">Nursing, Elder Care &amp; Home Recovery</p>
+        </div>
+      </a>
+
+      <!-- Photo 3: Medical Equipment -->
+      <a href="medical-equipment-rent-indore.html" class="group block rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-lg transition">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+          <img src="indore-ambulance-bg.jpg" alt="Pawanputra Medical Equipment" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold text-slate-900 group-hover:text-brand-red transition">Pawanputra Equipment</h3>
+          <p class="text-xs text-slate-600 mt-1">Oxygen Concentrator, Bed &amp; Monitors</p>
+        </div>
+      </a>
+
+      <!-- Photo 4: Dead Body Freezer Box & Antim Sanskar -->
+      <a href="dead-body-freezer-box-indore.html" class="group block rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-lg transition">
+        <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+          <img src="indore-ambulance-bg.jpg" alt="Pawanputra Freezer Box and Last Journey Support" class="w-full h-full object-cover block group-hover:scale-105 transition duration-300" />
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold text-slate-900 group-hover:text-brand-red transition">Pawanputra Freezer &amp; Van</h3>
+          <p class="text-xs text-slate-600 mt-1">Freezer Box, Hearse Van &amp; Family Support</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. OUR 5 CORE SERVICES (All prefixed with "Pawanputra") -->
+  <section id="services" class="py-12 sm:py-16 bg-white border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Why Choose Us Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-red-50 text-brand-red font-display font-extrabold text-sm flex items-center justify-center shrink-0">15m</div>
-          <div>
-            <h3 class="font-display font-bold text-base text-slate-900">15–30 Min Dispatch</h3>
-            <p class="text-xs text-slate-600 mt-1">Rapid emergency response across all major zones in MP &amp; Chhattisgarh.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-whatsapp-600 font-display font-extrabold text-sm flex items-center justify-center shrink-0">24/7</div>
-          <div>
-            <h3 class="font-display font-bold text-base text-slate-900">24x7x365 Helpline</h3>
-            <p class="text-xs text-slate-600 mt-1">Live emergency desk at +91 7898585434 day and night without holidays.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-base text-slate-900">100% Sanitized Fleet</h3>
-            <p class="text-xs text-slate-600 mt-1">Hospital-grade sterilization for every ambulance, medical device &amp; freezer box.</p>
-          </div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 font-display font-extrabold text-base flex items-center justify-center shrink-0">&#8377;</div>
-          <div>
-            <h3 class="font-display font-bold text-base text-slate-900">Transparent Pricing</h3>
-            <p class="text-xs text-slate-600 mt-1">Honest, upfront pricing with compassionate support for every family.</p>
-          </div>
-        </div>
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Services</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Our 5 Core Services
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-1.5">
+          Complete emergency and care solutions under Pawanputra Health Hub.
+        </p>
       </div>
 
-      <!-- Active Cities Grid -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-red">MP &amp; Chhattisgarh Network</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Our Active Service Cities</h2>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-600">Select your city to pre-fill the Quick 24x7 Booking Form</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <div class="bg-white rounded-xl p-4 border-2 border-brand-red shadow-sm flex items-center justify-between">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Indore</h3>
-              <span class="text-[10px] font-bold bg-brand-red text-white px-2 py-0.5 rounded">Corporate HQ</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Vijay Nagar Near Sayaji Hotel &amp; All Indore</p>
-          </div>
-          <button onclick="selectCityAndScroll('Indore')" class="bg-red-50 hover:bg-brand-red text-brand-red hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-brand-red shadow-sm flex items-center justify-between transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Bhopal</h3>
-              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">24x7 Active</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">MP Nagar, Arera Colony, Kolar &amp; All City</p>
-          </div>
-          <button onclick="selectCityAndScroll('Bhopal')" class="bg-slate-100 hover:bg-brand-red text-slate-800 hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-brand-red shadow-sm flex items-center justify-between transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Jabalpur</h3>
-              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">24x7 Active</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Napier Town, Vijay Nagar, Wright Town &amp; All City</p>
-          </div>
-          <button onclick="selectCityAndScroll('Jabalpur')" class="bg-slate-100 hover:bg-brand-red text-slate-800 hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-brand-red shadow-sm flex items-center justify-between transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Gwalior</h3>
-              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">24x7 Active</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">City Centre, Lashkar, Morar &amp; All Gwalior</p>
-          </div>
-          <button onclick="selectCityAndScroll('Gwalior')" class="bg-slate-100 hover:bg-brand-red text-slate-800 hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-brand-red shadow-sm flex items-center justify-between transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Raipur</h3>
-              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">24x7 Active</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Shankar Nagar, Pandri, Tatibandh &amp; All Raipur</p>
-          </div>
-          <button onclick="selectCityAndScroll('Raipur')" class="bg-slate-100 hover:bg-brand-red text-slate-800 hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-
-        <div class="bg-white rounded-xl p-4 border border-slate-200 hover:border-brand-red shadow-sm flex items-center justify-between transition">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="font-display font-bold text-base text-slate-900">Bilaspur</h3>
-              <span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">24x7 Active</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Vyapar Vihar, Nehru Nagar, Sarkanda &amp; All City</p>
-          </div>
-          <button onclick="selectCityAndScroll('Bilaspur')" class="bg-slate-100 hover:bg-brand-red text-slate-800 hover:text-white font-bold text-xs px-3.5 py-2 rounded-lg transition">Book</button>
-        </div>
-      </div>
-
-      <!-- About Us & Founder Card -->
-      <div id="about-us" class="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-red">About Pawanputra Health Hub</span>
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">
-            Led by Founder Pradumbh Kourav
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="ambulance-service-indore.html" class="group block rounded-2xl border border-slate-200 p-6 hover:border-brand-red hover:shadow-md transition">
+          <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">
+            Pawanputra Ambulance Service
           </h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Headquartered at <strong>Vijay Nagar Near Sayaji Hotel, Indore - 452011 (M.P.)</strong>, Pawanputra Health Hub provides immediate 15–30 minute emergency dispatch across <a href="indore.html" class="text-brand-red font-bold underline hover:text-brand-redDark">Indore</a>, <a href="bhopal.html" class="text-brand-red font-bold underline hover:text-brand-redDark"></a>Bhopal</a>, <a href="jabalpur.html" class="text-brand-red font-bold underline hover:text-brand-redDark">Jabalpur</a>, <a href="gwalior.html" class="text-brand-red font-bold underline hover:text-brand-redDark">Gwalior</a>, <a href="raipur.html" class="text-brand-red font-bold underline hover:text-brand-redDark">Raipur</a>, and <a href="bilaspur.html" class="text-brand-red font-bold underline hover:text-brand-redDark">Bilaspur</a>—delivering ICU ambulances, home doctors &amp; caretakers, medical equipment rentals, dead body freezer boxes, and dignified Antim Sanskar services.
+          <p class="text-sm text-slate-600 mt-2">
+            24x7 ICU, Ventilator, Oxygen, ALS, BLS, intercity &amp; air ambulance coordination.
           </p>
-        </div>
-        <div class="flex flex-wrap sm:flex-nowrap gap-3 shrink-0">
-          <a href="https://maps.google.com/?q=Vijay+Nagar+Near+Sayaji+Hotel+Indore+452011" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
-            <span>View HQ on Map</span>
-          </a>
-          <button onclick="copyAddress()" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
-            <span>Copy HQ Address</span>
-          </button>
-        </div>
-      </div>
+        </a>
 
+        <a href="home-healthcare-indore.html" class="group block rounded-2xl border border-slate-200 p-6 hover:border-brand-red hover:shadow-md transition">
+          <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">
+            Pawanputra Home Healthcare
+          </h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Trained home nursing, post-hospital care, elderly care, and home care assistance.
+          </p>
+        </a>
+
+        <a href="medical-equipment-rent-indore.html" class="group block rounded-2xl border border-slate-200 p-6 hover:border-brand-red hover:shadow-md transition">
+          <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">
+            Pawanputra Medical Equipment
+          </h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Oxygen concentrators, ICU/hospital beds, BiPAP/CPAP, suction &amp; patient monitors.
+          </p>
+        </a>
+
+        <a href="dead-body-freezer-box-indore.html" class="group block rounded-2xl border border-slate-200 p-6 hover:border-brand-red hover:shadow-md transition">
+          <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">
+            Pawanputra Dead Body Freezer Box
+          </h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Clean, reliable mortuary/freezer box availability for respectful preservation at home or hospital.
+          </p>
+        </a>
+
+        <a href="antim-sanskar-services-indore.html" class="group block rounded-2xl border border-slate-200 p-6 hover:border-brand-red hover:shadow-md transition md:col-span-2 lg:col-span-1">
+          <h3 class="font-display text-lg font-bold text-slate-900 group-hover:text-brand-red transition">
+            Pawanputra Antim Sanskar Services
+          </h3>
+          <p class="text-sm text-slate-600 mt-2">
+            Hearse van / shav vahini and dignified support to help families during difficult times.
+          </p>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- 6. Complete Footer -->
-  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
+  <!-- 5. ABOUT US -->
+  <section id="about-us" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-red">About Us</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        About Pawanputra Health Hub
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+        Founded by <strong>Pradumbh Kourav</strong> and headquartered near Vijay Nagar, Indore, <strong>Pawanputra Health Hub</strong> focuses on fast, transparent, and compassionate healthcare &amp; emergency response services for patients and families.
+      </p>
+      <div class="mt-4">
+        <a href="about-us.html" class="inline-flex items-center text-sm font-bold text-brand-red hover:underline">
+          Read More About Us →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LEADERSHIP AIM -->
+  <section id="leadership-aim" class="py-12 sm:py-16 bg-white border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
-        <!-- Col 1 -->
-        <div class="space-y-3">
-          <span class="font-display font-extrabold text-lg text-white uppercase tracking-tight block">
-            PAWANPUTRA <span class="text-brand-red">HEALTH HUB</span>
-          </span>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            24x7 Emergency Healthcare, Ambulance, Medical Equipment Rental, Dead Body Freezer Box &amp; Antim Sanskar Services across MP &amp; Chhattisgarh.
-          </p>
-          <p class="text-xs text-slate-300">
-            <strong>Founder:</strong> Pradumbh Kourav
-          </p>
-        </div>
-
-        <!-- Col 2 -->
-        <div>
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Our 5 Core Services</h4>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-            <li><a href="#services" class="hover:text-white transition">Ambulance Services (All Types)</a></li>
-            <li><a href="#services" class="hover:text-white transition">Home Healthcare Services</a></li>
-            <li><a href="#equipment-rental" class="hover:text-white transition">Medical Equipment on Rent</a></li>
-            <li><a href="#freezer-box" class="hover:text-white transition">Dead Body Freezer Box</a></li>
-            <li><a href="#funeral-services" class="hover:text-white transition">Antim Sanskar &amp; Funeral Services</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3 -->
-        <div>
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Service Cities</h4>
-          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
-            <li><a href="indore.html" class="text-white font-semibold hover:text-brand-red transition">Indore (Corporate HQ &amp; All Services)</a></li>
-            <li><a href="#cities" class="hover:text-white transition">Bhopal</a></li>
-            <li><a href="#cities" class="hover:text-white transition">Jabalpur</a></li>
-            <li><a href="#cities" class="hover:text-white transition">Gwalior</a></li>
-            <li><a href="#cities" class="hover:text-white transition">Raipur &amp; Bilaspur</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4 -->
-        <div>
-          <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Corporate HQ &amp; Helpline</h4>
-          <p class="text-xs sm:text-sm text-slate-400 mb-3">
-            Vijay Nagar Near Sayaji Hotel,<br />
-            Indore - 452011 (M.P.)
-          </p>
-          <a href="tel:+917898585434" class="inline-flex items-center gap-2 text-amber-400 font-extrabold text-base hover:underline">
-            <span>24x7: +91 7898585434</span>
+      <div class="rounded-2xl bg-brand-navy text-white p-6 sm:p-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-300">Leadership Aim</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">
+          Our Leadership Vision &amp; Commitment
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed max-w-3xl">
+          Under the leadership of <strong>Pradumbh Kourav</strong>, our aim is to reduce emergency response delays, make critical medical transport and home care accessible 24x7, and stand beside families with dignity and care in every hour of need.
+        </p>
+        <div class="mt-4">
+          <a href="leadership-aim.html" class="inline-flex items-center text-sm font-bold text-red-300 hover:text-white transition">
+            Explore Leadership Aim →
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>&copy; <span id="currentYear"></span> Pawanputra Health Hub. All Rights Reserved.</p>
-        <p>Rapid 15–30 Min Emergency Response Across MP &amp; Chhattisgarh</p>
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-8 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-display font-bold text-white text-sm">Pawanputra Health Hub</div>
+        <div class="mt-1">Founded by Pradumbh Kourav • Vijay Nagar, Indore (M.P.) • Helpline: +91 7898585434</div>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="#home" class="hover:text-white">Home</a>
+        <a href="#services" class="hover:text-white">Services</a>
+        <a href="#covered-city" class="hover:text-white">Covered City</a>
+        <a href="#about-us" class="hover:text-white">About Us</a>
+        <a href="#leadership-aim" class="hover:text-white">Leadership Aim</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Bottom-Right Action Buttons (Desktop) -->
-  <div class="hidden md:flex fixed bottom-6 right-6 z-40 flex-col gap-3">
-    <a href="https://wa.me/917898585434?text=Hello%20Pawanputra%20Health%20Hub%2C%20I%20need%20urgent%20service%20assistance." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="relative animate-pulse-ring text-whatsapp-600 bg-whatsapp-600 hover:bg-whatsapp-700 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-105">
-      <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-    </a>
-    <a href="tel:+917898585434" aria-label="Call 24x7 Helpline" class="bg-brand-red hover:bg-brand-redDark text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-105">
-      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-      </svg>
-    </a>
-  </div>
-
   <!-- Mobile Sticky Bottom Bar -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 p-2.5 grid grid-cols-2 gap-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-    <a href="tel:+917898585434" class="flex items-center justify-center gap-2 bg-brand-red active:bg-brand-redDark text-white font-bold text-sm py-3 rounded-xl shadow">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
-      </svg>
-      <span>Call 7898585434</span>
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 p-2.5 flex gap-2.5 lg:hidden shadow-lg">
+    <a href="tel:+917898585434" class="flex-1 inline-flex items-center justify-center rounded-xl bg-brand-red text-white font-bold text-xs py-3">
+      Call +91 7898585434
     </a>
-    <a href="https://wa.me/917898585434?text=Hello%20Pawanputra%20Health%20Hub%2C%20I%20need%20urgent%20service%20assistance." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-whatsapp-600 active:bg-whatsapp-700 text-white font-bold text-sm py-3 rounded-xl shadow">
-      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-      </svg>
-      <span>WhatsApp</span>
+    <a href="https://wa.me/917898585434?text=Hello%20Pawanputra%20Health%20Hub%2C%20I%20need%20urgent%20assistance." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center rounded-xl bg-whatsapp-600 text-white font-bold text-xs py-3">
+      WhatsApp Now
     </a>
   </div>
 
-  <!-- Interactive JavaScript -->
-  <script>
-    // Set current year in footer
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+  <!-- Glass Shatter Overlay -->
+  <div id="glassShatterOverlay" aria-hidden="true"></div>
 
-    // Mobile navigation toggle
+  <script>
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
       });
-    });
-
-    // Toast Notification Helper
-    function showToast(msg) {
-      const toastBox = document.getElementById('toastBox');
-      const toastMessage = document.getElementById('toastMessage');
-      toastMessage.textContent = msg;
-      toastBox.classList.remove('hidden');
-      setTimeout(() => {
-        toastBox.classList.add('hidden');
-      }, 3500);
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
     }
 
-    // WhatsApp Booking Form Handler
-    const WHATSAPP_NUMBER = '917898585434';
-    document.getElementById('whatsappBookingForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      try {
-        const name = document.getElementById('callerName').value.trim();
-        const phone = document.getElementById('callerPhone').value.trim();
-        const service = document.getElementById('serviceType').value || 'Emergency Service';
-        const city = document.getElementById('serviceCity').value;
+    // Glass Shatter Transition for Page-to-Page Navigation
+    (function () {
+      const overlay = document.getElementById('glassShatterOverlay');
+      if (!overlay) return;
 
-        const message =
-          `*NEW 24x7 BOOKING - PAWANPUTRA HEALTH HUB*\n\n` +
-          `*Name:* ${name}\n` +
-          `*Phone:* ${phone}\n` +
-          `*Service:* ${service}\n` +
-          `*City:* ${city}\n\n` +
-          `Please dispatch / respond immediately.`;
+      let isTransitioning = false;
 
-        const encodedText = encodeURIComponent(message);
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      function buildGlassShards(cols, rows) {
+        overlay.innerHTML = '';
+        const w = window.innerWidth || document.documentElement.clientWidth || 390;
+        const h = window.innerHeight || document.documentElement.clientHeight || 844;
+        const cellW = w / cols;
+        const cellH = h / rows;
 
-        showToast('Opening WhatsApp with your booking details...');
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
-      } catch (err) {
-        showToast('Please call +91 7898585434 directly for immediate support.');
-      }
-    });
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const shard = document.createElement('div');
+            shard.className = 'glass-shard';
 
-    // Pre-select Service & Scroll to Quick 24x7 Booking Form
-    function bookSpecificService(serviceValue) {
-      const serviceSelect = document.getElementById('serviceType');
-      serviceSelect.value = serviceValue;
-      const bookingSection = document.getElementById('booking-form');
-      bookingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('callerName').focus();
-      showToast('Service selected! Enter your Name & Phone to send via WhatsApp.');
-    }
+            const left = c * cellW;
+            const top = r * cellH;
+            shard.style.left = `${left}px`;
+            shard.style.top = `${top}px`;
+            shard.style.width = `${Math.ceil(cellW + 1)}px`;
+            shard.style.height = `${Math.ceil(cellH + 1)}px`;
 
-    // Pre-select City & Scroll to Quick 24x7 Booking Form
-    function selectCityAndScroll(cityName) {
-      const citySelect = document.getElementById('serviceCity');
-      citySelect.value = cityName;
-      const bookingSection = document.getElementById('booking-form');
-      bookingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('callerName').focus();
-      showToast(`City set to ${cityName}. Complete booking in the form.`);
-    }
+            const p1x = (12 + Math.random() * 22).toFixed(1);
+            const p2x = (68 + Math.random() * 24).toFixed(1);
+            const p3x = (75 + Math.random() * 20).toFixed(1);
+            const p3y = (72 + Math.random() * 22).toFixed(1);
+            const p4x = (8 + Math.random() * 22).toFixed(1);
+            const p4y = (68 + Math.random() * 24).toFixed(1);
 
-    // Copy HQ Address
-    function copyAddress() {
-      const addressText = 'Pawanputra Health Hub, Vijay Nagar Near Sayaji Hotel, Indore - 452011 (M.P.) | Helpline: +91 7898585434';
-      const tempInput = document.createElement('textarea');
-      tempInput.value = addressText;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Corporate HQ address copied to clipboard!');
-      } catch (e) {
-        showToast('Vijay Nagar Near Sayaji Hotel, Indore - 452011');
-      }
-      document.body.removeChild(tempInput);
-    }
-  </script>
-  <div id="glassShatterOverlay" aria-hidden="true"></div>
-  <script>
-  (function () {
-    const overlay = document.getElementById('glassShatterOverlay');
-    if (!overlay) return;
+            shard.style.clipPath = `polygon(${p1x}% 0%, ${p2x}% 2%, 100% ${(15 + Math.random() * 35).toFixed(1)}%, ${p3x}% ${p3y}%, ${(20 + Math.random() * 35).toFixed(1)}% 100%, ${p4x}% ${p4y}%, 0% ${(20 + Math.random() * 30).toFixed(1)}%)`;
 
-    let isTransitioning = false;
+            const centerX = left + cellW / 2 - w / 2;
+            const fx = centerX * 0.65 + (Math.random() * 120 - 60);
+            const jx = (Math.random() * 14 - 7).toFixed(1) + 'px';
+            const jy = (Math.random() * 12 - 6).toFixed(1) + 'px';
+            const r1 = (Math.random() * 8 - 4).toFixed(1) + 'deg';
+            const r2 = (Math.random() * 46 - 23).toFixed(1) + 'deg';
+            const delay = ((r + c) * 0.045 + Math.random() * 0.05).toFixed(3);
 
-    function buildGlassShards(cols = 6, rows = 4) {
-      overlay.innerHTML = '';
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const cellW = w / cols;
-      const cellH = h / rows;
+            shard.style.setProperty('--fx', `${fx.toFixed(1)}px`);
+            shard.style.setProperty('--jx', jx);
+            shard.style.setProperty('--jy', jy);
+            shard.style.setProperty('--r1', r1);
+            shard.style.setProperty('--r2', r2);
+            shard.style.animationDelay = `${delay}s`;
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const shard = document.createElement('div');
-          shard.className = 'glass-shard';
-
-          const left = c * cellW;
-          const top = r * cellH;
-          shard.style.left = `${left}px`;
-          shard.style.top = `${top}px`;
-          shard.style.width = `${Math.ceil(cellW + 1)}px`;
-          shard.style.height = `${Math.ceil(cellH + 1)}px`;
-
-          // Jagged polygonal glass cut
-          const p1x = (12 + Math.random() * 22).toFixed(1);
-          const p2x = (68 + Math.random() * 24).toFixed(1);
-          const p3x = (75 + Math.random() * 20).toFixed(1);
-          const p3y = (72 + Math.random() * 22).toFixed(1);
-          const p4x = (8 + Math.random() * 22).toFixed(1);
-          const p4y = (68 + Math.random() * 24).toFixed(1);
-
-          shard.style.clipPath = `polygon(${p1x}% 0%, ${p2x}% 2%, 100% ${(15 + Math.random() * 35).toFixed(1)}%, ${p3x}% ${p3y}%, ${(20 + Math.random() * 35).toFixed(1)}% 100%, ${p4x}% ${p4y}%, 0% ${(20 + Math.random() * 30).toFixed(1)}%)`;
-
-          const centerX = left + cellW / 2 - w / 2;
-          const fx = centerX * 0.65 + (Math.random() * 140 - 70);
-          const jx = (Math.random() * 16 - 8).toFixed(1) + 'px';
-          const jy = (Math.random() * 12 - 6).toFixed(1) + 'px';
-          const r1 = (Math.random() * 8 - 4).toFixed(1) + 'deg';
-          const r2 = (Math.random() * 50 - 25).toFixed(1) + 'deg';
-          const delay = ((r + c) * 0.025 + Math.random() * 0.04).toFixed(3);
-
-          shard.style.setProperty('--fx', `${fx.toFixed(1)}px`);
-          shard.style.setProperty('--jx', jx);
-          shard.style.setProperty('--jy', jy);
-          shard.style.setProperty('--r1', r1);
-          shard.style.setProperty('--r2', r2);
-          shard.style.animationDelay = `${delay}s`;
-
-          overlay.appendChild(shard);
+            overlay.appendChild(shard);
+          }
         }
       }
-    }
 
-    function isPageNavigationLink(anchor) {
-      if (!anchor || !anchor.href) return false;
-      if (anchor.target === '_blank' || anchor.hasAttribute('download')) return false;
+      function isPageNavigationLink(anchor) {
+        if (!anchor || !anchor.href) return false;
+        if (anchor.target === '_blank' || anchor.hasAttribute('download')) return false;
 
-      const rawHref = anchor.getAttribute('href') || '';
-      if (
-        rawHref.startsWith('#') ||
-        rawHref.startsWith('tel:') ||
-        rawHref.startsWith('mailto:') ||
-        rawHref.startsWith('javascript:')
-      ) {
-        return false;
-      }
-
-      try {
-        const url = new URL(anchor.href, window.location.href);
-        if (url.origin !== window.location.origin && window.location.protocol !== 'file:') {
+        const rawHref = (anchor.getAttribute('href') || '').trim();
+        if (
+          !rawHref ||
+          rawHref.startsWith('#') ||
+          rawHref.startsWith('tel:') ||
+          rawHref.startsWith('mailto:') ||
+          rawHref.startsWith('javascript:')
+        ) {
           return false;
         }
-        // Only trigger when navigating to a different page path
-        const samePage =
-          url.pathname === window.location.pathname &&
-          url.search === window.location.search;
-        return !samePage;
-      } catch (_) {
-        return false;
+
+        try {
+          const url = new URL(anchor.href, window.location.href);
+          if (url.origin !== window.location.origin && window.location.protocol !== 'file:') {
+            return false;
+          }
+          const samePage =
+            url.pathname === window.location.pathname &&
+            url.search === window.location.search;
+          return !samePage;
+        } catch (_) {
+          return false;
+        }
       }
-    }
 
-    document.addEventListener('click', function (e) {
-      if (isTransitioning || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-        return;
+      function triggerGlassTransition(e) {
+        if (isTransitioning || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+
+        const targetEl = e.target && e.target.closest ? e.target.closest('a') : null;
+        if (!isPageNavigationLink(targetEl)) return;
+
+        e.preventDefault();
+        isTransitioning = true;
+
+        const isMobile = window.innerWidth < 640;
+        buildGlassShards(isMobile ? 4 : 6, isMobile ? 4 : 4);
+        overlay.classList.add('active');
+
+        const targetUrl = targetEl.href;
+        setTimeout(function () {
+          window.location.href = targetUrl;
+        }, 1080);
       }
 
-      const anchor = e.target.closest('a');
-      if (!isPageNavigationLink(anchor)) return;
+      document.addEventListener('click', triggerGlassTransition, false);
 
-      e.preventDefault();
-      isTransitioning = true;
-
-      const isMobile = window.innerWidth < 640;
-      buildGlassShards(isMobile ? 4 : 6, isMobile ? 4 : 4);
-      overlay.classList.add('active');
-
-      const targetUrl = anchor.href;
-      setTimeout(function () {
-        window.location.href = targetUrl;
-      }, 640);
-    });
-
-    window.addEventListener('pageshow', function () {
-      isTransitioning = false;
-      overlay.classList.remove('active');
-      overlay.innerHTML = '';
-    });
-  })();
-</script>
+      window.addEventListener('pageshow', function () {
+        isTransitioning = false;
+        overlay.classList.remove('active');
+        overlay.innerHTML = '';
+      });
+    })();
+  </script>
 </body>
 </html>
